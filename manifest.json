@@ -1,0 +1,75 @@
+{
+  "manifest_version": 2,
+  "name": "AiBlock for YouTube",
+  "version": "1.1.6",
+  "description": "Block YouTube channels that use AI-generated content",
+  "icons": {
+    "48": "icons/AiBlock_ico2_48tp.png",
+    "96": "icons/AiBlock_ico2_96tp.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-channel-blocker@aiblock.extension",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "notifications",
+    "alarms",
+    "https://www.youtube.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://api.aisloplist.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/AiBlock_ico2_48tp.png",
+      "96": "icons/AiBlock_ico2_96tp.png"
+    },
+    "default_title": "AI Channel Blocker"
+  },
+  "background": {
+    "scripts": [
+      "sync.js",
+      "background.js"
+    ]
+  },
+  "commands": {
+    "submit-channel": {
+      "description": "Submit the channel under the cursor to the community list"
+    },
+    "blacklist-channel": {
+      "description": "Add the channel under the cursor to your blocklist"
+    },
+    "warnlist-channel": {
+      "description": "Add the channel under the cursor to your warnlist"
+    },
+    "whitelist-channel": {
+      "description": "Add the channel under the cursor to your whitelist"
+    }
+  },
+  "content_security_policy": "script-src 'self'; object-src 'self';",
+  "web_accessible_resources": [
+    "icons/*"
+  ]
+}

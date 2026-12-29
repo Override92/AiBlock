@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Data - AI Channel Blocker</title>
+  <link rel="stylesheet" href="import.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Import Data</h1>
+      <p class="subtitle">AI Channel Blocker for YouTube</p>
+    </header>
+
+    <main>
+      <div class="instructions">
+        <p>Select your exported JSON file to restore your settings and channel lists.</p>
+      </div>
+
+      <div class="file-input-container">
+        <input type="file" id="fileInput" accept="application/json" style="display: none;">
+        <button id="selectFileBtn" class="primary-button">Select JSON File</button>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+
+      <div class="actions">
+        <button id="cancelBtn" class="secondary-button">Cancel</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="import.js"></script>
+</body>
+</html>
